@@ -1,55 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <title>Simple Quiz with Home, Score & Review</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Home Screen -->
-    <div id="home-container" class="home-container">
-        <h1>Welcome to Simple Quiz</h1>
-        <p>Test your knowledge with our fun quiz!</p>
-        <button id="startBtn" onclick="startQuiz()">Start Quiz</button>
+
+<!-- AUTH PAGE -->
+<div id="auth-page" class="center-card">
+  <h2>Quiz App</h2>
+
+  <div class="tabs">
+    <button onclick="showLogin()">Login</button>
+    <button onclick="showSignup()">Sign Up</button>
+  </div>
+
+  <div id="login-form">
+    <input type="text" id="login-username" placeholder="Username">
+    <input type="password" id="login-password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div id="signup-form" style="display:none;">
+    <input type="text" id="signup-username" placeholder="Username">
+    <input type="password" id="signup-password" placeholder="Password">
+    <button onclick="signup()">Create Account</button>
+  </div>
+
+  <p id="auth-msg"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" style="display:none;">
+  <header>
+    <h2>Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Profile</h3>
+      <p id="profile-name"></p>
+      <p>Total Quizzes: <span id="total-quizzes">0</span></p>
+      <p>Best Score: <span id="best-score">0</span></p>
     </div>
 
-    <!-- Quiz Screen -->
-    <div class="container quiz-container" id="quiz-container" style="display:none;">
-        <h2>Simple Quiz Application</h2>
+    <div class="card">
+      <h3>Start Quiz</h3>
+      <select id="language">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="js">JavaScript</option>
+      </select>
 
-        <div id="question">Question text</div>
-        <div id="timer">Time Left: 30s</div>
+      <select id="question-count">
+        <option value="5">5 Questions</option>
+        <option value="10">10 Questions</option>
+      </select>
 
-        <div class="options">
-            <button class="option" onclick="selectOption(0)">Option 1</button>
-            <button class="option" onclick="selectOption(1)">Option 2</button>
-            <button class="option" onclick="selectOption(2)">Option 3</button>
-            <button class="option" onclick="selectOption(3)">Option 4</button>
-        </div>
-
-        <button id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
-        <div id="result"></div>
+      <button onclick="startQuiz()">Start</button>
     </div>
 
-    <!-- Score Screen -->
-    <div id="score-container" class="container" style="display:none;">
-        <h2 class="score-success">Quizz successfully completed..!</h2>
-        <h2 class="score-title">Your Score</h2>
-        <div id="final-score" style="font-size:1.3rem; margin: 20px 0;"></div>
-        <button id="reviewBtn" onclick="startReview()">Review Answers</button>
-        <button id="scoreRestartBtn" onclick="restartQuiz()">Restart Quiz</button>
-        <button id="scoreHomeBtn" onclick="goHome()">Go Home</button>
+    <div class="card">
+      <h3>Learn</h3>
+      <button onclick="openLearn('html')">HTML</button>
+      <button onclick="openLearn('css')">CSS</button>
+      <button onclick="openLearn('js')">JS</button>
     </div>
 
-    <!-- Review Screen -->
-    <div id="review-container" class="container review-container" style="display:none;">
-        <h2>Review Your Answers</h2>
-        <div id="review-timer">Review Time Left: 60s</div>
-        <div id="review-questions"></div>
-        <button id="finishReviewBtn" onclick="finishReview()" style="display:none;">Finish Review & End</button>
-        <button id="backToScoreBtn" onclick="backToScore()" style="display:none; margin-left:10px;">Back to Score</button>
+    <div class="card">
+      <h3>Leaderboard</h3>
+      <ul id="leaderboard"></ul>
     </div>
+  </div>
+</div>
 
-    <script src="script.js"></script>
+<!-- LEARN MODULE -->
+<div id="learn-page" class="center-card" style="display:none;">
+  <h2 id="learn-title"></h2>
+  <p id="learn-content"></p>
+  <button onclick="backToDashboard()">Back</button>
+</div>
+
+<!-- QUIZ PAGE -->
+<div id="quiz-page" class="center-card" style="display:none;">
+  <h2 id="quiz-title"></h2>
+  <p id="timer">Time Left: 30s</p>
+  <p id="question"></p>
+
+  <div id="options"></div>
+
+  <button id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+</div>
+<div id="review-page" class="center-card" style="display:none;">
+  <h2>Review Answers 📝</h2>
+  <div id="review-container"></div>
+  <button onclick="backToDashboard()">Back</button>
+</div>
+<!-- SCORE PAGE -->
+<div id="score-page" class="center-card" style="display:none;">
+  <h2>Quiz Completed 🎉</h2>
+  <p id="final-score"></p>
+  <button onclick="backToDashboard()">Dashboard</button>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
+
